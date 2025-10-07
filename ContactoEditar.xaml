@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaTelefonica.ContactoEditar"
+             Title="Editar Contacto">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Frame CornerRadius="100" HeightRequest="120" WidthRequest="120"
+               HorizontalOptions="Center" VerticalOptions="Center" Padding="0">
+                <Image x:Name="FotoContacto"
+                   Aspect="AspectFill"
+                   HeightRequest="120"
+                   WidthRequest="120"
+                   Source="{Binding Foto}" />
+                </Frame>
+
+                <Button Text="Editar foto"
+                Clicked="AlEditarFoto"
+                HorizontalOptions="Center"
+                BackgroundColor="#7B1FA2"
+                TextColor="White"
+                CornerRadius="10"/>
+
+                <Entry x:Name="EntradaNombre" Placeholder="Nombre"/>
+            <Entry x:Name="EntradaOcupacion" Placeholder="Ocupación"/>
+            <Entry x:Name="EntradaTelefono" Placeholder="Teléfono" Keyboard="Telephone"/>
+            <Entry x:Name="EntradaDireccion" Placeholder="Dirección"/>
+            <Entry x:Name="EntradaCorreo" Placeholder="Correo electrónico" Keyboard="Email"/>
+
+            <Button Text="Guardar Cambios"
+                    Clicked="GuardarEdicion"
+                    BackgroundColor="#6200EE"
+                    TextColor="White"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

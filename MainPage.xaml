@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaTelefonica.MainPage"
+             Title="Agenda de contactos">
+
+    <Grid RowSpacing="0">
+        <!-- Header -->
+        <Grid RowDefinitions="0, *">
+            <BoxView Color="#8E24AA" Grid.Row="0"/>
+            <Label Text="Phonebook" TextColor="White" FontAttributes="Bold"
+                   HorizontalOptions="Center" VerticalOptions="Center" Grid.Row="0" />
+
+            <!-- Contenido: lista y search -->
+            <StackLayout Grid.Row="1" Padding="12">
+                <SearchBar x:Name="BarraBusqueda" Placeholder="Buscar contactos..." TextChanged="AlBuscar"/>
+
+                <CollectionView x:Name="ColeccionContactos" SelectionMode="Single" SelectionChanged="AlSeleccionarContacto">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="56" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="40" />
+                                </Grid.ColumnDefinitions>
+
+                                <Frame CornerRadius="100" HeightRequest="48" WidthRequest="48">
+                                    <Image Source="{Binding RutaFoto}" Aspect="AspectFill" HeightRequest="48" WidthRequest="48" />
+                                </Frame>
+
+                                <StackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding Nombre}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Ocupacion}" FontSize="12" TextColor="Gray" />
+                                </StackLayout>
+
+                                <ImageButton Grid.Column="2" Source="more.png" BackgroundColor="Transparent" Clicked="AlMenuContacto" CommandParameter="{Binding .}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label x:Name="LabelNoData" Text="No Data" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" IsVisible="False" />
+            </StackLayout>
+        </Grid>
+
+        <!-- Botón flotante + -->
+        <Button x:Name="BotonAgregar" Text="+" WidthRequest="56" HeightRequest="56" CornerRadius="28" BackgroundColor="#8E24AA" TextColor="White" 
+                HorizontalOptions="End" VerticalOptions="End" Margin="16" Clicked="AlMostrarBottomSheet" />
+
+        <Grid x:Name="ContenedorBottomSheet" BackgroundColor="#80000000" IsVisible="False">
+            <Grid VerticalOptions="End">
+                <Frame CornerRadius="20" BackgroundColor="White" HeightRequest="550">
+                    <ScrollView>
+                        <VerticalStackLayout Padding="16" Spacing="10">
+                            <Grid ColumnDefinitions="*,auto">
+                                <Label Text="Nuevo contacto" FontAttributes="Bold" FontSize="18" HorizontalOptions="Center"/>
+                                <ImageButton Source="close.png" Clicked="AlCerrarBottomSheet" BackgroundColor="Transparent" Grid.Column="1"/>
+                            </Grid>
+
+                            <VerticalStackLayout Padding="20" Spacing="12">
+                                <Frame CornerRadius="100" HeightRequest="120" WidthRequest="120" HorizontalOptions="Center" VerticalOptions="Center" Padding="0">
+                                    <Image x:Name="ImagenPerfil" Aspect="AspectFill" HeightRequest="120" WidthRequest="120" />
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <Button Text="Agregar foto" Clicked="AlSeleccionarFoto"/>
+
+                            <Label Text="Nombre"/>
+                            <Entry x:Name="EntradaNombre"/>
+                            <Label x:Name="ValNombre" TextColor="Red" IsVisible="False" FontSize="12" />
+
+                            <Label Text="Ocupacion"/>
+                            <Entry x:Name="EntradaOcupacion" />
+
+                            <Label Text="Teléfono"/>
+                            <Entry x:Name="EntradaTelefono" Keyboard="Telephone" TextChanged="AlCambiarTelefono" />
+                            <Label x:Name="ValTelefono" TextColor="Red" IsVisible="False" FontSize="12" />
+
+                            <Label Text="Direccion"/>
+                            <Entry x:Name="EntradaDireccion" Keyboard="Plain" IsTextPredictionEnabled="False" TextTransform="None" ReturnType="Next" InputTransparent="False"/>
+
+                            <Label Text="Correo"/>
+                            <Entry x:Name="EntradaCorreo" Keyboard="Email" Placeholder="correo@ejemplo.com" />
+                            <Label x:Name="ValCorreo" TextColor="Red" IsVisible="False" FontSize="12" />
+
+                            <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                                <Button Text="Cancelar" Clicked="AlCerrarBottomSheet" />
+                                <Button Text="Guardar" Clicked="AlGuardarContacto" x:Name="BtnGuardar" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Frame>
+            </Grid>
+        </Grid>
+
+        <!-- Toast simple -->
+        <Frame x:Name="ToastFrame" BackgroundColor="#222" CornerRadius="8" Padding="8" IsVisible="False" HorizontalOptions="Center" VerticalOptions="End" Margin="0,0,0,24">
+            <Label x:Name="ToastLabel" TextColor="White" />
+        </Frame>
+
+    </Grid> 
+    
+</ContentPage>

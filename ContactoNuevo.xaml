@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaTelefonica.ContactoNuevo"
+             Title="Nuevo Contacto">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20">
+            <Entry x:Name="EntradaNombre" Placeholder="Nombre completo"/>
+            <Entry x:Name="EntradaTelefono" Placeholder="Teléfono" Keyboard="Telephone"/>
+            <Entry x:Name="EntradaCorreo" Placeholder="Correo electrónico" Keyboard="Email"/>
+            <Entry x:Name="EntradaDireccion" Placeholder="Dirección"/>
+
+
+            <Button Text="Guardar" Clicked="AlGuardar" Margin="0,20,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

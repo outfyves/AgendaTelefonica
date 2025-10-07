@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaTelefonica.MaestroContactos"
+             Title="Agenda Telefonica">
+
+    <VerticalStackLayout Padding="20">
+        <SearchBar x:Name="BarraBusqueda"
+Placeholder="Buscar contacto..."
+TextChanged="AlBuscar"/>
+
+
+        <CollectionView x:Name="ListaContactos"
+SelectionMode="Single"
+SelectionChanged="AlSeleccionarContacto">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="10" BorderColor="LightGray" CornerRadius="10">
+                        <HorizontalStackLayout>
+                            <Image Source="{Binding RutaFoto}" WidthRequest="50" HeightRequest="50" Aspect="AspectFill" />
+                            <VerticalStackLayout Padding="10,0">
+                                <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="16"/>
+                                <Label Text="{Binding Telefono}" FontSize="14" TextColor="Gray"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+
+        <Button Text="Nuevo contacto" Clicked="AlAgregarContacto" Margin="0,20,0,0"/>
+    </VerticalStackLayout>
+</ContentPage>
